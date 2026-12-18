@@ -1,13 +1,22 @@
-import DrawTarotView from "@/views/DrawTarotView.vue";
-import HistoryView from "@/views/HistoryView.vue";
-import { createRouter, createWebHistory } from "vue-router";
+import { createRouter, createWebHashHistory } from "vue-router";
 
 const router = createRouter({
-  history: createWebHistory(import.meta.env.BASE_URL),
+  history: createWebHashHistory(import.meta.env.BASE_URL),
   routes: [
-    { path: "/", name: "draw-tarot", component: DrawTarotView },
-    { path: "/history", name: "history", component: HistoryView },
-    { path: "/:pathMatch(.*)*", redirect: "/" },
+    {
+      path: "/draw-tarot",
+      name: "draw-tarot",
+      component: () => import("@/views/DrawTarotView.vue"),
+    },
+    {
+      path: "/history",
+      name: "history",
+      component: () => import("@/views/HistoryView.vue"),
+    },
+    {
+      path: "/:pathMatch(.*)*",
+      redirect: { name: "draw-tarot" },
+    },
   ],
 });
 
