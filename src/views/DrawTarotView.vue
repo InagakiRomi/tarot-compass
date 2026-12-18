@@ -11,6 +11,8 @@ import { toast } from "vue-sonner";
 
 import DrawControls from "@/components/tarot/draw/DrawControls.vue";
 import TarotCard from "@/components/tarot/card/TarotCard.vue";
+import PageHeaderBackground from "@/components/shared/PageHeaderBackground.vue";
+import PageHeaderTitle from "@/components/shared/PageHeaderTitle.vue";
 
 import {
   useTarotDeck,
@@ -47,7 +49,8 @@ type SpreadLayout = {
 const { tarotCards, draw } = useTarotDeck();
 const drawStore = useDrawStore();
 const historyStore = useHistoryStore();
-const { deckType, drawCount, skipMotion, cards, maxDrawCount } = storeToRefs(drawStore);
+const { deckType, drawCount, skipMotion, cards, maxDrawCount } =
+  storeToRefs(drawStore);
 const { copy } = useClipboard({ legacy: true });
 
 function createSpread(count: number): (TarotCardData | null)[] {
@@ -243,7 +246,11 @@ function preferredColumns(count: number, viewport: number) {
   return 6;
 }
 
-function computeSpread(count: number, rawWidth: number, viewport: number): SpreadLayout {
+function computeSpread(
+  count: number,
+  rawWidth: number,
+  viewport: number,
+): SpreadLayout {
   const safeCount = Math.max(1, count);
   const gap = viewport < 720 ? 16 : 28;
   const available = Math.max(160, Math.floor(rawWidth) - 2);
@@ -283,7 +290,10 @@ function computeSpread(count: number, rawWidth: number, viewport: number): Sprea
     if (shrunk >= min) {
       ideal = shrunk;
     } else {
-      cols = Math.max(1, Math.min(safeCount, Math.floor((available + gap) / (min + gap))));
+      cols = Math.max(
+        1,
+        Math.min(safeCount, Math.floor((available + gap) / (min + gap))),
+      );
       ideal = Math.floor((available - Math.max(0, cols - 1) * gap) / cols);
       ideal = Math.min(max, Math.max(sizeFloor, ideal));
     }
@@ -295,7 +305,10 @@ function computeSpread(count: number, rawWidth: number, viewport: number): Sprea
     cols -= 1;
     ideal = Math.min(
       max,
-      Math.max(sizeFloor, Math.floor((available - Math.max(0, cols - 1) * gap) / cols)),
+      Math.max(
+        sizeFloor,
+        Math.floor((available - Math.max(0, cols - 1) * gap) / cols),
+      ),
     );
   }
 
@@ -323,7 +336,11 @@ function applyLayout(count = cards.value.length) {
     containerWidth.value = width;
   }
 
-  spreadLayout.value = computeSpread(count, containerWidth.value, viewportWidth());
+  spreadLayout.value = computeSpread(
+    count,
+    containerWidth.value,
+    viewportWidth(),
+  );
 }
 
 /** 每一排自己一條弧：左傾、正中、右傾，換排就從頭再來 */
@@ -414,7 +431,9 @@ function finishRitual() {
 function measureOffsets(list: HTMLElement) {
   const centerX = list.clientWidth / 2;
   const centerY = list.clientHeight / 2;
-  const nodes = list.querySelectorAll<HTMLElement>(":scope > .tarot-card-row > .tarot-card");
+  const nodes = list.querySelectorAll<HTMLElement>(
+    ":scope > .tarot-card-row > .tarot-card",
+  );
 
   return Array.from(nodes).map((node) => ({
     x: centerX - (node.offsetLeft + node.offsetWidth / 2),
@@ -441,7 +460,8 @@ function scrollPageTo(top: number) {
 function bringSpreadIntoView(list: HTMLElement) {
   const rect = list.getBoundingClientRect();
   const view = visibleHeight();
-  const fullyVisible = rect.height <= view * 0.92 && rect.top >= 8 && rect.bottom <= view - 8;
+  const fullyVisible =
+    rect.height <= view * 0.92 && rect.top >= 8 && rect.bottom <= view - 8;
 
   if (fullyVisible) {
     return;
@@ -525,13 +545,16 @@ async function startDeal(count: number, reducedMotion: boolean) {
     faceDown.value = false;
     dealPhase.value = "flying";
 
-    later(() => {
-      if (!alive || token !== drawId.value) {
-        return;
-      }
+    later(
+      () => {
+        if (!alive || token !== drawId.value) {
+          return;
+        }
 
-      finishRitual();
-    }, (count - 1) * STAGGER_MS + FLY_MS + 40);
+        finishRitual();
+      },
+      (count - 1) * STAGGER_MS + FLY_MS + 40,
+    );
   }, GATHER_MS);
 }
 
@@ -557,7 +580,9 @@ function commitDraw(drawn: TarotCardData[]) {
 }
 
 async function copyResult() {
-  const drawn = cards.value.filter((card): card is TarotCardData => card !== null);
+  const drawn = cards.value.filter(
+    (card): card is TarotCardData => card !== null,
+  );
 
   if (drawn.length === 0) {
     toast.warning("請先抽牌");
@@ -577,7 +602,10 @@ function beginRitual() {
     return;
   }
 
-  const count = Math.min(maxDrawCount.value, Math.max(MIN_DRAW_COUNT, drawCount.value));
+  const count = Math.min(
+    maxDrawCount.value,
+    Math.max(MIN_DRAW_COUNT, drawCount.value),
+  );
   const reducedMotion =
     skipMotion.value || preferredReducedMotion.value === "reduce";
 
@@ -619,81 +647,84 @@ onUnmounted(() => {
 <template>
   <main class="tarot-page" :class="{ 'is-dense': isDenseSpread }">
     <div class="tarot-layout">
-      <header class="tarot-heading">
-        <p class="tarot-heading-en">Tarot Compass</p>
-        <h1 class="tarot-heading-title">塔羅羅盤</h1>
-        <p class="tarot-heading-note">在心中默念你想知道的事，準備好後按下抽牌</p>
-      </header>
+      <PageHeaderBackground>
+        <PageHeaderTitle
+          title="塔羅羅盤"
+          description="在心中默念你想知道的事，準備好後按下抽牌"
+        />
 
-      <section
-        class="tarot-board"
-        :class="{
-          'is-ritual': isRitual,
-          'is-dealing': isDealing,
-          'is-dense': isDenseSpread,
-        }"
-        aria-label="塔羅牌陣"
-      >
-        <div class="tarot-board-glow" aria-hidden="true" />
-        <div class="tarot-board-glow tarot-board-glow-ritual" aria-hidden="true" />
-
-        <DrawControls
-          v-model="drawCount"
-          v-model:deck-type="deckType"
-          v-model:skip-motion="skipMotion"
-          :min="MIN_DRAW_COUNT"
-          :max="maxDrawCount"
-          :disabled="isRitual"
-          :can-copy="hasReading"
-          @draw="beginRitual"
-          @copy="copyResult"
+        <section
+          class="tarot-board"
+          :class="{
+            'is-ritual': isRitual,
+            'is-dealing': isDealing,
+            'is-dense': isDenseSpread,
+          }"
+          aria-label="塔羅牌陣"
         >
+          <div class="tarot-board-glow" aria-hidden="true" />
           <div
-            ref="listRef"
-            class="tarot-card-list"
-            :class="{ 'is-dense': isDenseSpread }"
-            :style="gridStyle"
-            :data-cols="spreadLayout.cols"
-            :data-card-size="spreadLayout.cardSize"
-            :data-deal="dealPhase"
+            class="tarot-board-glow tarot-board-glow-ritual"
+            aria-hidden="true"
+          />
+
+          <DrawControls
+            v-model="drawCount"
+            v-model:deck-type="deckType"
+            v-model:skip-motion="skipMotion"
+            :min="MIN_DRAW_COUNT"
+            :max="maxDrawCount"
+            :disabled="isRitual"
+            :can-copy="hasReading"
+            @draw="beginRitual"
+            @copy="copyResult"
           >
             <div
-              v-for="(row, rowIndex) in cardRows"
-              :key="rowIndex"
-              class="tarot-card-row"
-              :data-row-index="rowIndex"
+              ref="listRef"
+              class="tarot-card-list"
+              :class="{ 'is-dense': isDenseSpread }"
+              :style="gridStyle"
+              :data-cols="spreadLayout.cols"
+              :data-card-size="spreadLayout.cardSize"
+              :data-deal="dealPhase"
             >
               <div
-                v-for="entry in row"
-                :key="entry.index"
-                class="tarot-card"
-                :class="{
-                  'is-pending': dealPhase === 'pending',
-                  'is-gathering': dealPhase === 'gathering',
-                  'is-flying': dealPhase === 'flying',
-                }"
-                :style="cardMotionStyle(entry.index)"
+                v-for="(row, rowIndex) in cardRows"
+                :key="rowIndex"
+                class="tarot-card-row"
+                :data-row-index="rowIndex"
               >
-                <TarotCard
-                  v-if="!isDenseSpread || visibleRows.has(rowIndex)"
-                  :card="entry.card"
-                  :face-down="faceDown"
-                  :reveal-delay="revealDelayFor(entry.index)"
-                  :skip-motion="skipMotion"
-                  :performance-mode="isDenseSpread"
-                  :reduced-motion="preferredReducedMotion === 'reduce'"
-                  :supports-hover="supportsHover"
-                />
-                <div v-else class="tarot-card-placeholder" aria-hidden="true">
-                  <div class="tarot-card-placeholder-face" />
-                  <div class="tarot-card-placeholder-name" />
+                <div
+                  v-for="entry in row"
+                  :key="entry.index"
+                  class="tarot-card"
+                  :class="{
+                    'is-pending': dealPhase === 'pending',
+                    'is-gathering': dealPhase === 'gathering',
+                    'is-flying': dealPhase === 'flying',
+                  }"
+                  :style="cardMotionStyle(entry.index)"
+                >
+                  <TarotCard
+                    v-if="!isDenseSpread || visibleRows.has(rowIndex)"
+                    :card="entry.card"
+                    :face-down="faceDown"
+                    :reveal-delay="revealDelayFor(entry.index)"
+                    :skip-motion="skipMotion"
+                    :performance-mode="isDenseSpread"
+                    :reduced-motion="preferredReducedMotion === 'reduce'"
+                    :supports-hover="supportsHover"
+                  />
+                  <div v-else class="tarot-card-placeholder" aria-hidden="true">
+                    <div class="tarot-card-placeholder-face" />
+                    <div class="tarot-card-placeholder-name" />
+                  </div>
                 </div>
               </div>
             </div>
-          </div>
-        </DrawControls>
-      </section>
-
+          </DrawControls>
+        </section>
+      </PageHeaderBackground>
     </div>
   </main>
 </template>
@@ -744,53 +775,6 @@ onUnmounted(() => {
   gap: 0.55rem;
 }
 
-.tarot-heading {
-  display: flex;
-  width: 100%;
-  max-width: 36rem;
-  min-width: 0;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.2rem;
-  margin-bottom: 0.15rem;
-  text-align: center;
-}
-
-.tarot-heading-en {
-  margin: 0;
-  color: color-mix(in srgb, var(--tarot-gold) 72%, transparent);
-  font-size: calc(0.72rem + 2px);
-  font-weight: 500;
-  letter-spacing: 0.42em;
-  text-indent: 0.42em;
-  text-transform: uppercase;
-}
-
-.tarot-heading-title {
-  margin: 0;
-  background: linear-gradient(180deg, var(--tarot-gold-bright) 0%, var(--tarot-gold) 58%, var(--tarot-gold-dim) 100%);
-  background-clip: text;
-  color: transparent;
-  font-size: clamp(calc(1.85rem + 2px), calc(3.4vw + 2px), calc(2.45rem + 2px));
-  font-weight: 600;
-  letter-spacing: 0.28em;
-  line-height: 1.2;
-  text-indent: 0.28em;
-}
-
-.tarot-heading-note {
-  width: min(28rem, calc(100vw - 4.5rem));
-  max-width: 100%;
-  min-width: 0;
-  margin: 0.35rem 0 0;
-  color: var(--text-muted);
-  font-size: calc(0.92rem + 2px);
-  font-weight: 400;
-  letter-spacing: 0.06em;
-  line-height: 1.6;
-  text-wrap: balance;
-}
-
 .tarot-board {
   position: relative;
   isolation: isolate;
@@ -800,16 +784,7 @@ onUnmounted(() => {
   margin-inline: auto;
   margin-bottom: 0;
   overflow: visible;
-  padding: 1.5rem 1.65rem 1.45rem;
-  border: 1px solid rgb(210 174 102 / 0.32);
-  border-radius: 22px;
-  background:
-    radial-gradient(circle at 50% 35%, rgb(132 84 180 / 0.14), transparent 55%),
-    rgb(16 8 27 / 0.48);
-  box-shadow:
-    inset 0 1px rgb(255 255 255 / 0.04),
-    0 30px 80px rgb(0 0 0 / 0.28);
-  backdrop-filter: blur(10px);
+  padding: 0 1.65rem 1.45rem;
 }
 
 .tarot-board-glow {
@@ -948,7 +923,8 @@ onUnmounted(() => {
 @keyframes deal-gather {
   0% {
     opacity: 0;
-    transform: translate3d(var(--from-x), var(--from-y), 0) scale(0.86) rotate(var(--spin));
+    transform: translate3d(var(--from-x), var(--from-y), 0) scale(0.86)
+      rotate(var(--spin));
   }
 
   48% {
@@ -959,20 +935,26 @@ onUnmounted(() => {
 
   100% {
     opacity: 1;
-    transform: translate3d(var(--from-x), var(--from-y), 0) scale(1) rotate(0deg);
+    transform: translate3d(var(--from-x), var(--from-y), 0) scale(1)
+      rotate(0deg);
   }
 }
 
 @keyframes deal-fly {
   0% {
     opacity: 1;
-    transform: translate3d(var(--from-x), var(--from-y), 0) scale(1) rotate(0deg);
+    transform: translate3d(var(--from-x), var(--from-y), 0) scale(1)
+      rotate(0deg);
   }
 
   16% {
     opacity: 0.8;
-    transform: translate3d(calc(var(--from-x) * 0.78), calc(var(--from-y) * 0.78), 0) scale(0.96)
-      rotate(var(--spin));
+    transform: translate3d(
+        calc(var(--from-x) * 0.78),
+        calc(var(--from-y) * 0.78),
+        0
+      )
+      scale(0.96) rotate(var(--spin));
   }
 
   100% {
@@ -992,13 +974,6 @@ onUnmounted(() => {
     margin-block: 0;
   }
 
-  .tarot-board {
-    backdrop-filter: none;
-  }
-}
-
-.tarot-board.is-dense {
-  backdrop-filter: none;
 }
 
 .tarot-board.is-dense .tarot-board-glow {
