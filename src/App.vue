@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { RouterView } from "vue-router";
+import StarfieldBackground from "@/components/layout/StarfieldBackground.vue";
 import Header from "@/components/layout/Header.vue";
 </script>
 
@@ -6,7 +8,9 @@ import Header from "@/components/layout/Header.vue";
   <div>
     <Header />
     <main>
-      <RouterView />
+      <StarfieldBackground>
+        <RouterView />
+      </StarfieldBackground>
     </main>
   </div>
 </template>

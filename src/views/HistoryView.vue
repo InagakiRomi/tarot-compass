@@ -15,8 +15,6 @@ import {
 } from "reka-ui";
 import { toast } from "vue-sonner";
 
-import OracleBackdrop from "@/components/tarot/decor/OracleBackdrop.vue";
-import PageOrnament from "@/components/tarot/decor/PageOrnament.vue";
 import HistoryRecordTable from "@/components/tarot/history/HistoryRecordTable.vue";
 import { formatTarotReading } from "@/lib/tarotReading";
 import {
@@ -68,85 +66,82 @@ function confirmDelete() {
 
 <template>
   <main class="history-page">
-    <OracleBackdrop>
-      <div class="history-layout">
-        <header class="history-heading">
-          <p class="history-heading-en">History</p>
-          <h1 class="history-heading-title">歷史紀錄</h1>
-          <p class="history-heading-note">
-            最近{{ MAX_HISTORY_RECORDS }}次抽牌會留在這台裝置上
-          </p>
-        </header>
-        <PageOrnament />
+    <div class="history-layout">
+      <header class="history-heading">
+        <p class="history-heading-en">History</p>
+        <h1 class="history-heading-title">歷史紀錄</h1>
+        <p class="history-heading-note">
+          最近{{ MAX_HISTORY_RECORDS }}次抽牌會留在這台裝置上
+        </p>
+      </header>
 
-        <section class="history-board" aria-label="抽牌歷史">
-          <HistoryRecordTable
-            :records="records"
-            @copy="copyRecord"
-            @remove="pendingDelete = $event"
-          />
-          <div class="history-actions">
-            <AlertDialogRoot>
-              <AlertDialogTrigger
-                class="history-clear"
-                :disabled="records.length === 0"
-              >
-                清除紀錄
-              </AlertDialogTrigger>
-              <AlertDialogPortal>
-                <AlertDialogOverlay class="history-confirm-overlay" />
-                <AlertDialogContent class="history-confirm">
-                  <AlertDialogTitle class="history-confirm-title">
-                    清除紀錄
-                  </AlertDialogTitle>
-                  <AlertDialogDescription class="history-confirm-note">
-                    刪除後無法復原，這台裝置上的抽牌紀錄都會消失
-                  </AlertDialogDescription>
-                  <div class="history-confirm-actions">
-                    <AlertDialogCancel class="history-confirm-cancel">
-                      取消
-                    </AlertDialogCancel>
-                    <AlertDialogAction
-                      class="history-confirm-ok"
-                      @click="confirmClear"
-                    >
-                      確認清除
-                    </AlertDialogAction>
-                  </div>
-                </AlertDialogContent>
-              </AlertDialogPortal>
-            </AlertDialogRoot>
-            <AlertDialogRoot
-              :open="pendingDelete !== null"
-              @update:open="onDeleteDialogOpen"
+      <section class="history-board" aria-label="抽牌歷史">
+        <HistoryRecordTable
+          :records="records"
+          @copy="copyRecord"
+          @remove="pendingDelete = $event"
+        />
+        <div class="history-actions">
+          <AlertDialogRoot>
+            <AlertDialogTrigger
+              class="history-clear"
+              :disabled="records.length === 0"
             >
-              <AlertDialogPortal>
-                <AlertDialogOverlay class="history-confirm-overlay" />
-                <AlertDialogContent class="history-confirm">
-                  <AlertDialogTitle class="history-confirm-title">
-                    刪除這筆紀錄
-                  </AlertDialogTitle>
-                  <AlertDialogDescription class="history-confirm-note">
-                    刪除後無法復原，這筆抽牌紀錄會從這台裝置消失
-                  </AlertDialogDescription>
-                  <div class="history-confirm-actions">
-                    <AlertDialogCancel class="history-confirm-cancel">
-                      取消
-                    </AlertDialogCancel>
-                    <AlertDialogAction
-                      class="history-confirm-ok"
-                      @click.capture="confirmDelete"
-                    >
-                      確認刪除
-                    </AlertDialogAction>
-                  </div>
-                </AlertDialogContent>
-              </AlertDialogPortal>
-            </AlertDialogRoot>
-          </div>
-        </section>
-      </div>
-    </OracleBackdrop>
+              清除紀錄
+            </AlertDialogTrigger>
+            <AlertDialogPortal>
+              <AlertDialogOverlay class="history-confirm-overlay" />
+              <AlertDialogContent class="history-confirm">
+                <AlertDialogTitle class="history-confirm-title">
+                  清除紀錄
+                </AlertDialogTitle>
+                <AlertDialogDescription class="history-confirm-note">
+                  刪除後無法復原，這台裝置上的抽牌紀錄都會消失
+                </AlertDialogDescription>
+                <div class="history-confirm-actions">
+                  <AlertDialogCancel class="history-confirm-cancel">
+                    取消
+                  </AlertDialogCancel>
+                  <AlertDialogAction
+                    class="history-confirm-ok"
+                    @click="confirmClear"
+                  >
+                    確認清除
+                  </AlertDialogAction>
+                </div>
+              </AlertDialogContent>
+            </AlertDialogPortal>
+          </AlertDialogRoot>
+          <AlertDialogRoot
+            :open="pendingDelete !== null"
+            @update:open="onDeleteDialogOpen"
+          >
+            <AlertDialogPortal>
+              <AlertDialogOverlay class="history-confirm-overlay" />
+              <AlertDialogContent class="history-confirm">
+                <AlertDialogTitle class="history-confirm-title">
+                  刪除這筆紀錄
+                </AlertDialogTitle>
+                <AlertDialogDescription class="history-confirm-note">
+                  刪除後無法復原，這筆抽牌紀錄會從這台裝置消失
+                </AlertDialogDescription>
+                <div class="history-confirm-actions">
+                  <AlertDialogCancel class="history-confirm-cancel">
+                    取消
+                  </AlertDialogCancel>
+                  <AlertDialogAction
+                    class="history-confirm-ok"
+                    @click.capture="confirmDelete"
+                  >
+                    確認刪除
+                  </AlertDialogAction>
+                </div>
+              </AlertDialogContent>
+            </AlertDialogPortal>
+          </AlertDialogRoot>
+        </div>
+      </section>
+    </div>
   </main>
 </template>
 

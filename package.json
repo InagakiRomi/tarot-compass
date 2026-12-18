@@ -11,6 +11,7 @@
     "type-check": "vue-tsc --build"
   },
   "dependencies": {
+    "@ark-ui/vue": "^5.40.3",
     "@lucide/vue": "^1.94.0",
     "@vueuse/core": "^15.1.0",
     "class-variance-authority": "^0.7.1",
