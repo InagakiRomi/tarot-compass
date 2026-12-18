@@ -6,7 +6,6 @@ import {
   useResizeObserver,
 } from "@vueuse/core";
 import { computed, onMounted, onUnmounted, ref, watch, nextTick } from "vue";
-import { storeToRefs } from "pinia";
 import { toast } from "vue-sonner";
 
 import DrawControls from "@/components/tarot/draw/DrawControls.vue";
@@ -19,8 +18,8 @@ import {
   type TarotCard as TarotCardData,
 } from "@/composables/useTarotDeck";
 import { formatTarotReading } from "@/lib/tarotReading";
-import { useDrawStore } from "@/stores/draw";
-import { useHistoryStore } from "@/stores/history";
+import { useDrawState } from "@/stores/draw";
+import { useHistoryState } from "@/stores/history";
 
 /** 最少允許抽取的牌數 */
 const MIN_DRAW_COUNT = 1;
@@ -47,10 +46,9 @@ type SpreadLayout = {
 };
 
 const { tarotCards, draw } = useTarotDeck();
-const drawStore = useDrawStore();
-const historyStore = useHistoryStore();
 const { deckType, drawCount, skipMotion, cards, maxDrawCount } =
-  storeToRefs(drawStore);
+  useDrawState();
+const { recordDraw } = useHistoryState();
 const { copy } = useClipboard({ legacy: true });
 
 function createSpread(count: number): (TarotCardData | null)[] {
@@ -568,7 +566,7 @@ function withOrientation(drawn: TarotCardData[]) {
 function commitDraw(drawn: TarotCardData[]) {
   const oriented = withOrientation(drawn);
 
-  historyStore.recordDraw(
+  recordDraw(
     oriented.map((card) => ({
       cardId: card.cardId,
       cardName: card.cardName,

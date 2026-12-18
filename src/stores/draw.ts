@@ -1,5 +1,4 @@
 import { useLocalStorage } from "@vueuse/core";
-import { defineStore } from "pinia";
 import { computed, toRefs, watch } from "vue";
 
 import type { DeckType } from "@/components/tarot/draw/DeckTypeToggle.vue";
@@ -103,9 +102,8 @@ function normalizeSnapshot(value: unknown): DrawSnapshot {
   };
 }
 
-export const useDrawStore = defineStore("draw", () => {
+export function useDrawState() {
   const snapshot = useLocalStorage<DrawSnapshot>(STORAGE_KEY, createDefaultSnapshot(), {
-    listenToStorageChanges: false,
     writeDefaults: false,
     serializer: {
       read: (raw) => {
@@ -149,4 +147,4 @@ export const useDrawStore = defineStore("draw", () => {
     cards,
     maxDrawCount,
   };
-});
+}

@@ -1,5 +1,4 @@
 import { useLocalStorage } from "@vueuse/core";
-import { defineStore } from "pinia";
 
 const STORAGE_KEY = "tarot-compass.history";
 export const MAX_HISTORY_RECORDS = 10;
@@ -70,9 +69,8 @@ function normalizeRecords(value: unknown): DrawHistoryRecord[] {
     .slice(0, MAX_HISTORY_RECORDS);
 }
 
-export const useHistoryStore = defineStore("history", () => {
+export function useHistoryState() {
   const records = useLocalStorage<DrawHistoryRecord[]>(STORAGE_KEY, [], {
-    listenToStorageChanges: false,
     writeDefaults: false,
     serializer: {
       read: (raw) => {
@@ -117,4 +115,4 @@ export const useHistoryStore = defineStore("history", () => {
     removeRecord,
     clearHistory,
   };
-});
+}
