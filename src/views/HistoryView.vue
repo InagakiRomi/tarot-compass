@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { useClipboard } from "@vueuse/core";
-import { storeToRefs } from "pinia";
 import { ref } from "vue";
 import {
   AlertDialogAction,
@@ -21,12 +20,11 @@ import PageHeaderTitle from "@/components/shared/PageHeaderTitle.vue";
 import { formatTarotReading } from "@/lib/tarotReading";
 import {
   MAX_HISTORY_RECORDS,
-  useHistoryStore,
+  useHistoryState,
   type DrawHistoryRecord,
 } from "@/stores/history";
 
-const historyStore = useHistoryStore();
-const { records } = storeToRefs(historyStore);
+const { records, clearHistory, removeRecord } = useHistoryState();
 const { copy } = useClipboard({ legacy: true });
 const pendingDelete = ref<DrawHistoryRecord | null>(null);
 
@@ -44,7 +42,7 @@ function confirmClear() {
     return;
   }
 
-  historyStore.clearHistory();
+  clearHistory();
   toast.success("已清除歷史紀錄");
 }
 
@@ -61,7 +59,7 @@ function confirmDelete() {
     return;
   }
 
-  historyStore.removeRecord(record.id);
+  removeRecord(record.id);
   toast.success("已刪除這筆紀錄");
 }
 </script>
