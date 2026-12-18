@@ -10,9 +10,6 @@ import { storeToRefs } from "pinia";
 import { toast } from "vue-sonner";
 
 import DrawControls from "@/components/tarot/draw/DrawControls.vue";
-import OracleBackdrop from "@/components/tarot/decor/OracleBackdrop.vue";
-import PageOrnament from "@/components/tarot/decor/PageOrnament.vue";
-import TarotBoardPattern from "@/components/tarot/decor/TarotBoardPattern.vue";
 import TarotCard from "@/components/tarot/card/TarotCard.vue";
 
 import {
@@ -621,89 +618,83 @@ onUnmounted(() => {
 
 <template>
   <main class="tarot-page" :class="{ 'is-dense': isDenseSpread }">
-    <OracleBackdrop :performance-mode="isDenseSpread">
-      <div class="tarot-layout">
-        <header class="tarot-heading">
-          <p class="tarot-heading-en">Tarot Compass</p>
-          <h1 class="tarot-heading-title">塔羅羅盤</h1>
-          <p class="tarot-heading-note">在心中默念你想知道的事，準備好後按下抽牌</p>
-        </header>
+    <div class="tarot-layout">
+      <header class="tarot-heading">
+        <p class="tarot-heading-en">Tarot Compass</p>
+        <h1 class="tarot-heading-title">塔羅羅盤</h1>
+        <p class="tarot-heading-note">在心中默念你想知道的事，準備好後按下抽牌</p>
+      </header>
 
-        <PageOrnament />
+      <section
+        class="tarot-board"
+        :class="{
+          'is-ritual': isRitual,
+          'is-dealing': isDealing,
+          'is-dense': isDenseSpread,
+        }"
+        aria-label="塔羅牌陣"
+      >
+        <div class="tarot-board-glow" aria-hidden="true" />
+        <div class="tarot-board-glow tarot-board-glow-ritual" aria-hidden="true" />
 
-        <section
-          class="tarot-board"
-          :class="{
-            'is-ritual': isRitual,
-            'is-dealing': isDealing,
-            'is-dense': isDenseSpread,
-          }"
-          aria-label="塔羅牌陣"
+        <DrawControls
+          v-model="drawCount"
+          v-model:deck-type="deckType"
+          v-model:skip-motion="skipMotion"
+          :min="MIN_DRAW_COUNT"
+          :max="maxDrawCount"
+          :disabled="isRitual"
+          :can-copy="hasReading"
+          @draw="beginRitual"
+          @copy="copyResult"
         >
-          <div class="tarot-board-glow" aria-hidden="true" />
-          <div class="tarot-board-glow tarot-board-glow-ritual" aria-hidden="true" />
-          <TarotBoardPattern :performance-mode="isDenseSpread" />
-
-          <DrawControls
-            v-model="drawCount"
-            v-model:deck-type="deckType"
-            v-model:skip-motion="skipMotion"
-            :min="MIN_DRAW_COUNT"
-            :max="maxDrawCount"
-            :disabled="isRitual"
-            :can-copy="hasReading"
-            @draw="beginRitual"
-            @copy="copyResult"
+          <div
+            ref="listRef"
+            class="tarot-card-list"
+            :class="{ 'is-dense': isDenseSpread }"
+            :style="gridStyle"
+            :data-cols="spreadLayout.cols"
+            :data-card-size="spreadLayout.cardSize"
+            :data-deal="dealPhase"
           >
             <div
-              ref="listRef"
-              class="tarot-card-list"
-              :class="{ 'is-dense': isDenseSpread }"
-              :style="gridStyle"
-              :data-cols="spreadLayout.cols"
-              :data-card-size="spreadLayout.cardSize"
-              :data-deal="dealPhase"
+              v-for="(row, rowIndex) in cardRows"
+              :key="rowIndex"
+              class="tarot-card-row"
+              :data-row-index="rowIndex"
             >
               <div
-                v-for="(row, rowIndex) in cardRows"
-                :key="rowIndex"
-                class="tarot-card-row"
-                :data-row-index="rowIndex"
+                v-for="entry in row"
+                :key="entry.index"
+                class="tarot-card"
+                :class="{
+                  'is-pending': dealPhase === 'pending',
+                  'is-gathering': dealPhase === 'gathering',
+                  'is-flying': dealPhase === 'flying',
+                }"
+                :style="cardMotionStyle(entry.index)"
               >
-                <div
-                  v-for="entry in row"
-                  :key="entry.index"
-                  class="tarot-card"
-                  :class="{
-                    'is-pending': dealPhase === 'pending',
-                    'is-gathering': dealPhase === 'gathering',
-                    'is-flying': dealPhase === 'flying',
-                  }"
-                  :style="cardMotionStyle(entry.index)"
-                >
-                  <TarotCard
-                    v-if="!isDenseSpread || visibleRows.has(rowIndex)"
-                    :card="entry.card"
-                    :face-down="faceDown"
-                    :reveal-delay="revealDelayFor(entry.index)"
-                    :skip-motion="skipMotion"
-                    :performance-mode="isDenseSpread"
-                    :reduced-motion="preferredReducedMotion === 'reduce'"
-                    :supports-hover="supportsHover"
-                  />
-                  <div v-else class="tarot-card-placeholder" aria-hidden="true">
-                    <div class="tarot-card-placeholder-face" />
-                    <div class="tarot-card-placeholder-name" />
-                  </div>
+                <TarotCard
+                  v-if="!isDenseSpread || visibleRows.has(rowIndex)"
+                  :card="entry.card"
+                  :face-down="faceDown"
+                  :reveal-delay="revealDelayFor(entry.index)"
+                  :skip-motion="skipMotion"
+                  :performance-mode="isDenseSpread"
+                  :reduced-motion="preferredReducedMotion === 'reduce'"
+                  :supports-hover="supportsHover"
+                />
+                <div v-else class="tarot-card-placeholder" aria-hidden="true">
+                  <div class="tarot-card-placeholder-face" />
+                  <div class="tarot-card-placeholder-name" />
                 </div>
               </div>
             </div>
-          </DrawControls>
-        </section>
+          </div>
+        </DrawControls>
+      </section>
 
-        <PageOrnament />
-      </div>
-    </OracleBackdrop>
+    </div>
   </main>
 </template>
 
@@ -1012,11 +1003,6 @@ onUnmounted(() => {
 
 .tarot-board.is-dense .tarot-board-glow {
   display: none;
-}
-
-.tarot-board.is-dense :deep(.outer-orbit),
-.tarot-board.is-dense :deep(.core-halo) {
-  animation: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
