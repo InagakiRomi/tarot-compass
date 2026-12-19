@@ -98,50 +98,50 @@
   --radius: 0.75rem;
 
   /* 背景與文字 */
-  --background: #18131b;
-  --foreground: #f5e6ec;
+  --background: #201923;
+  --foreground: #f8eaf0;
 
   /* 卡片 */
-  --card: #29222f;
-  --card-foreground: #f5e6ec;
+  --card: #322838;
+  --card-foreground: #f8eaf0;
   --popover: var(--card);
   --popover-foreground: var(--foreground);
 
   /* 主要顏色 */
-  --primary: #a77e92;
+  --primary: #c17d9f;
   --primary-foreground: #fff5f8;
 
   /* 次要顏色 */
-  --secondary: #413442;
-  --secondary-foreground: #f5e6ec;
+  --secondary: #504052;
+  --secondary-foreground: #f8eaf0;
 
   /* 輔助顏色 */
-  --muted: #302936;
-  --muted-foreground: #cbb5c0;
-  --accent: #493746;
-  --accent-foreground: #f5e6ec;
+  --muted: #3a3040;
+  --muted-foreground: #d9c1ce;
+  --accent: #5b4052;
+  --accent-foreground: #f8eaf0;
 
   /* 邊框 */
-  --destructive: #c77c88;
-  --border: #51404d;
-  --input: #413442;
-  --ring: #bd91a6;
+  --destructive: #e28b9b;
+  --border: #654b5c;
+  --input: #504052;
+  --ring: #d99ab8;
 
   /* 塔羅金色 */
-  --tarot-gold: #dcc394;
-  --tarot-gold-bright: #eddbb7;
-  --tarot-gold-bg: rgb(220 195 148 / 12%);
-  --tarot-gold-border: rgb(220 195 148 / 30%);
-  --tarot-gold-hover-bg: rgb(220 195 148 / 18%);
-  --tarot-gold-hover-border: rgb(220 195 148 / 48%);
+  --tarot-gold: #eacb83;
+  --tarot-gold-bright: #f8e5b8;
+  --tarot-gold-bg: rgb(234 203 131 / 14%);
+  --tarot-gold-border: rgb(234 203 131 / 35%);
+  --tarot-gold-hover-bg: rgb(234 203 131 / 22%);
+  --tarot-gold-hover-border: rgb(234 203 131 / 52%);
 
   /* 塔羅粉色 */
-  --tarot-rose: #ddb5c5;
-  --tarot-rose-bright: #f0d5df;
-  --tarot-rose-bg: rgb(221 181 197 / 10%);
-  --tarot-rose-border: rgb(221 181 197 / 30%);
-  --tarot-rose-hover-bg: rgb(221 181 197 / 16%);
-  --tarot-rose-hover-border: rgb(221 181 197 / 48%);
+  --tarot-rose: #e9a9c2;
+  --tarot-rose-bright: #f8d4e2;
+  --tarot-rose-bg: rgb(233 169 194 / 12%);
+  --tarot-rose-border: rgb(233 169 194 / 34%);
+  --tarot-rose-hover-bg: rgb(233 169 194 / 20%);
+  --tarot-rose-hover-border: rgb(233 169 194 / 52%);
 
   /* 塔羅裝飾 */
   --tarot-night: var(--background);
