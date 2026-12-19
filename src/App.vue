@@ -3,6 +3,7 @@ import { RouterView } from "vue-router";
 import "vue-sonner/style.css";
 import StarfieldBackground from "@/components/effects/StarfieldBackground.vue";
 import Header from "@/components/layout/Header.vue";
+import Footer from "@/components/layout/Footer.vue";
 import Toaster from "@/components/shared/Toaster.vue";
 </script>
 
@@ -15,6 +16,7 @@ import Toaster from "@/components/shared/Toaster.vue";
         <Toaster />
       </StarfieldBackground>
     </main>
+    <Footer />
   </div>
 </template>
 
