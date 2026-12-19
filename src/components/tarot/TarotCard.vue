@@ -55,15 +55,16 @@ const tarotCardView = computed(() =>
 
 <template>
   <div class="flex flex-col items-center gap-2">
+    <!-- 卡片互動效果 -->
     <TiltedCard
       :container-width="160"
       :container-height="267"
       :image-width="160"
       :image-height="267"
+      :intro="false"
     >
-      <!-- 固定卡片尺寸 -->
       <div class="relative h-full w-full overflow-hidden">
-        <!-- 背面 -->
+        <!-- 牌背 -->
         <img
           v-if="!tarotCardView.selectedCard"
           :src="cardBack"
@@ -72,7 +73,7 @@ const tarotCardView = computed(() =>
           draggable="false"
         />
 
-        <!-- 正面 -->
+        <!-- 牌面 -->
         <template v-else>
           <!-- 正面底圖 -->
           <img
@@ -87,7 +88,9 @@ const tarotCardView = computed(() =>
             v-if="tarotCardView.cardImage"
             :src="tarotCardView.cardImage"
             :alt="tarotCardView.selectedCard.cardName"
-            :class="{ 'rotate-180': tarotCardView.selectedCard.isReversed }"
+            :class="{
+              'rotate-180': tarotCardView.selectedCard.isReversed,
+            }"
             class="absolute inset-0 h-full w-full scale-95 object-contain"
             draggable="false"
           />
@@ -95,12 +98,14 @@ const tarotCardView = computed(() =>
       </div>
     </TiltedCard>
 
-    <!-- 卡片下方文字 -->
-    <p v-if="tarotCardView.selectedCard" class="text-sm font-medium">
-      {{ tarotCardView.selectedCard.cardName }}
-      <span class="text-tarot-gold">
-        {{ tarotCardView.selectedCard.isReversed ? "逆位" : "正位" }}
-      </span>
+    <!-- 卡片下方文字：固定預留高度 -->
+    <p class="h-5 whitespace-nowrap text-sm font-medium">
+      <template v-if="tarotCardView.selectedCard">
+        {{ tarotCardView.selectedCard.cardName }}
+        <span class="text-tarot-gold">
+          {{ tarotCardView.selectedCard.isReversed ? "逆位" : "正位" }}
+        </span>
+      </template>
     </p>
   </div>
 </template>
