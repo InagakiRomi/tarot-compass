@@ -56,7 +56,7 @@ async function handleCopy() {
 </script>
 
 <template>
-  <BaseButton variant="gold" size="sm" @click="handleCopy">
+  <BaseButton variant="gold" @click="handleCopy">
     <X v-if="status === 'empty'" aria-hidden="true" />
     <Check v-else-if="status === 'copied'" aria-hidden="true" />
     <Copy v-else aria-hidden="true" />

@@ -20,12 +20,11 @@ const emit = defineEmits<{
 <template>
   <BaseButton
     variant="rose"
+    size="md"
     :disabled="disabled"
-    :class="buttonClass"
+    :class="['text-xl!', buttonClass]"
     @click="emit('click', $event)"
   >
-    <span class="text-base">✧</span>
-    抽牌
-    <span class="text-base">✧</span>
+    ✧ 抽牌 ✧
   </BaseButton>
 </template>
