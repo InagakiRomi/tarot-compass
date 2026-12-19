@@ -39,7 +39,7 @@ const isMobileMenuOpen = ref(false);
       <!-- 品牌文字 -->
       <RouterLink
         :to="{ name: 'draw-tarot' }"
-        class="shrink-0 text-xl font-bold tracking-wide text-tarot-gold transition-colors"
+        class="site-brand shrink-0 font-bold tracking-wide text-tarot-gold transition-colors text-xl"
       >
         Tarot Compass
       </RouterLink>
