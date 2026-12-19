@@ -11,7 +11,7 @@ import {
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
 
-import Button from "@/components/shared/button/Button.vue";
+import BaseButton from "@/components/shared/button/BaseButton.vue";
 
 interface Props {
   title: string;
@@ -59,16 +59,16 @@ const emit = defineEmits<{
       <AlertDialogFooter>
         <!-- 取消按鈕：依據 showCancel 決定是否顯示 -->
         <AlertDialogCancel v-if="showCancel" as-child>
-          <Button variant="rose" @click="emit('cancel')">
+          <BaseButton variant="rose" @click="emit('cancel')">
             {{ cancelText }}
-          </Button>
+          </BaseButton>
         </AlertDialogCancel>
 
         <!-- 確認按鈕：預設金色 -->
         <AlertDialogAction as-child>
-          <Button variant="gold" @click="emit('confirm')">
+          <BaseButton variant="gold" @click="emit('confirm')">
             {{ confirmText }}
-          </Button>
+          </BaseButton>
         </AlertDialogAction>
       </AlertDialogFooter>
     </AlertDialogContent>
