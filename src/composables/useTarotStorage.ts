@@ -4,7 +4,7 @@ import { useStorage } from "@vueuse/core";
 interface TarotHistoryItem {
   id: number;
   createdAt: string;
-  cards: String[];
+  cards: string[];
   count: number;
 }
 
@@ -16,7 +16,7 @@ const nextId = useStorage<number>("tarot-next-id", 1);
 
 export function useTarotStorage() {
   // 新增抽牌紀錄
-  function saveDraw(cards: String[], tarotCount: number) {
+  function saveDraw(cards: string[], tarotCount: number) {
     const record: TarotHistoryItem = {
       id: nextId.value++,
       createdAt: new Date().toISOString(),
@@ -24,12 +24,18 @@ export function useTarotStorage() {
       count: tarotCount,
     };
 
-    // 新增歷史紀錄，最多保留 10 筆
     history.value = [record, ...history.value].slice(0, 10);
+  }
+
+  // 清除全部抽牌紀錄
+  function clearHistory() {
+    history.value = [];
+    nextId.value = 1;
   }
 
   return {
     history,
     saveDraw,
+    clearHistory,
   };
 }
