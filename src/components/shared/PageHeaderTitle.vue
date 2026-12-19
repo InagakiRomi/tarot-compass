@@ -15,7 +15,7 @@ defineProps<{
   >
     <!-- 標題 -->
     <h1
-      class="m-0 w-full text-center font-semibold tracking-[0.28em] leading-[1.3] text-[clamp(1.95rem,calc(3.4vw+2px),2.45rem)] text-tarot-title"
+      class="page-header-title m-0 w-full text-center font-semibold tracking-[0.28em] leading-[1.3] text-tarot-title text-4xl"
     >
       <SplitText
         :text="title"
@@ -33,7 +33,7 @@ defineProps<{
     <!-- 描述 -->
     <p
       v-if="description"
-      class="subtitle-fade mt-[0.35rem] mb-0 w-[min(28rem,calc(100vw-4.5rem))] max-w-full min-w-0 text-[calc(0.92rem+2px)] font-normal tracking-[0.06em] leading-[1.6] text-foreground text-balance"
+      class="page-header-description subtitle-fade mt-[0.35rem] mb-0 w-[min(28rem,calc(100vw-4.5rem))] max-w-full min-w-0 font-normal tracking-[0.06em] leading-[1.6] text-foreground text-balance"
     >
       {{ description }}
     </p>
