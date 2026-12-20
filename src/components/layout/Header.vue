@@ -2,7 +2,6 @@
 import { ref } from "vue";
 import { useRoute } from "vue-router";
 import { Sparkles, History, Menu } from "lucide-vue-next";
-
 import {
   Sheet,
   SheetContent,
@@ -10,6 +9,7 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
+import logo from "@/assets/images/logo.png";
 
 const route = useRoute();
 
@@ -36,12 +36,17 @@ const isMobileMenuOpen = ref(false);
     <div
       class="mx-auto flex min-h-16 max-w-7xl items-center justify-start px-4 sm:px-6 lg:px-8"
     >
-      <!-- 品牌文字 -->
+      <!-- 品牌 Logo 與文字 -->
       <RouterLink
         :to="{ name: 'draw-tarot' }"
-        class="site-brand shrink-0 font-bold tracking-wide text-tarot-gold transition-colors text-xl"
+        class="site-brand flex shrink-0 items-center gap-2 font-bold tracking-wide text-tarot-gold transition-colors text-xl"
       >
-        Tarot Compass
+        <img
+          :src="logo"
+          alt="Tarot Compass Logo"
+          class="h-10 w-auto object-contain"
+        />
+        <span>Tarot Compass</span>
       </RouterLink>
 
       <!-- 桌面版導覽列 -->
