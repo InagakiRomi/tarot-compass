@@ -81,13 +81,13 @@ const isMobileMenuOpen = ref(false);
           </SheetHeader>
 
           <!-- 手機版導覽列 -->
-          <nav class="mt-6 flex flex-col items-start gap-3">
+          <nav class="mt-6 flex flex-col gap-3">
             <RouterLink
               v-for="item in navItems"
               :key="item.name"
               :to="{ name: item.name }"
               :aria-current="route.name === item.name ? 'page' : undefined"
-              class="inline-flex items-center gap-2 px-2 py-3 text-foreground bg-[linear-gradient(currentColor,currentColor)] bg-no-repeat bg-size-[0%_2px] bg-position-[0_100%] transition-all duration-300 ease-out hover:text-primary hover:bg-size-[100%_2px]"
+              class="flex w-full items-center gap-2 rounded-md px-4 py-3 text-foreground transition-colors duration-300 hover:bg-accent hover:text-primary"
               @click="isMobileMenuOpen = false"
             >
               <component :is="item.icon" class="size-4" />

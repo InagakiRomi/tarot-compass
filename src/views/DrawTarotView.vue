@@ -194,11 +194,11 @@ onBeforeUnmount(() => {
 
       <!-- 功能按鈕列 -->
       <div
-        class="flex w-full items-center justify-between gap-4 px-4"
+        class="flex w-full flex-col items-center justify-between gap-4 px-4 md:flex-row"
         :inert="isDrawing"
       >
         <!-- 左側：牌組選擇 -->
-        <div class="flex items-center gap-3">
+        <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3">
           <BaseButton
             variant="gold"
             size="md"
@@ -219,7 +219,7 @@ onBeforeUnmount(() => {
         </div>
 
         <!-- 右側：動畫開關與複製結果 -->
-        <div class="flex items-center gap-4">
+        <div class="flex flex-wrap items-center justify-center gap-4">
           <div class="flex items-center gap-2">
             <Switch
               id="animation-switch"
@@ -281,20 +281,22 @@ onBeforeUnmount(() => {
 
         <!-- 抽牌操作 -->
         <div
-          class="flex w-full max-w-lg items-end justify-center gap-24"
+          class="flex w-full max-w-lg items-end justify-center gap-3 px-4 sm:gap-8"
           :class="{ 'opacity-60': isDrawing }"
           :inert="isDrawing"
         >
-          <NumberInput
-            v-model="drawCount"
-            label="抽牌數量"
-            :min="minDrawCount"
-            :max="maxDrawCount"
-            input-class="h-14 w-44 sm:w-68"
-          />
+          <div class="min-w-0 flex-1">
+            <NumberInput
+              v-model="drawCount"
+              label="抽牌數量"
+              :min="minDrawCount"
+              :max="maxDrawCount"
+              input-class="h-14 w-full"
+            />
+          </div>
 
           <DrawButton
-            button-class="h-14 w-32 shrink-0 sm:w-40"
+            button-class="h-14 w-24 shrink-0 sm:w-40"
             @click="handleDraw()"
           />
         </div>
